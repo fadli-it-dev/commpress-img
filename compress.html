@@ -1,0 +1,1245 @@
+<!-- Smart Protected by 鶊惽碇FadliGanz尕侈 -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Compressor Pro | Fadli IT Ganz</title>
+  <style>
+    :root {
+      --bg: #080c14;
+      --surface: rgba(17, 24, 39, 0.72);
+      --surface-solid: #111827;
+      --surface-alt: rgba(11, 15, 25, 0.8);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(96, 165, 250, 0.45);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-2: #6366f1;
+      --success: #10b981;
+      --danger: #ef4444;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, Inter, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 18px 40px;
+      line-height: 1.5;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Glow + Dot Grid Pattern */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px),
+        radial-gradient(circle at 12% 10%, rgba(59, 130, 246, 0.18), transparent 38%),
+        radial-gradient(circle at 88% 85%, rgba(99, 102, 241, 0.16), transparent 40%);
+      background-size: 26px 26px, 100% 100%, 100% 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1120px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 20px;
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-top-color: rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #6366f1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(59, 130, 246, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-icon svg {
+      width: 22px;
+      height: 22px;
+      stroke: #fff;
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #fff;
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      color: #34d399;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .dev-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    .dev-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #60a5fa;
+      box-shadow: 0 0 8px #60a5fa;
+    }
+
+    /* Main 2-Column Layout */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-top-color: rgba(255, 255, 255, 0.13);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    .card-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Dropzone */
+    .dropzone {
+      border: 1.5px dashed rgba(148, 163, 184, 0.35);
+      border-radius: var(--radius);
+      padding: 44px 22px;
+      text-align: center;
+      cursor: pointer;
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.35), rgba(15, 23, 42, 0.45));
+      transition: all 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dropzone:hover,
+    .dropzone.dragover {
+      border-color: #60a5fa;
+      background: rgba(59, 130, 246, 0.08);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(37, 99, 235, 0.16);
+    }
+
+    .upload-circle {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 14px;
+      border-radius: 16px;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s ease;
+    }
+
+    .dropzone:hover .upload-circle {
+      transform: scale(1.06);
+    }
+
+    .upload-circle svg {
+      width: 28px;
+      height: 28px;
+      stroke: #60a5fa;
+    }
+
+    .dropzone h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+
+    .dropzone p {
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    .format-chips {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #cbd5e1;
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      display: none;
+      margin-top: 16px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #3b82f6, #6366f1);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Summary Bar */
+    .summary-bar {
+      display: none;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .stat-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .stat-title {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .stat-value {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .stat-value.success { color: #34d399; }
+    .stat-value.primary { color: #60a5fa; }
+
+    /* File Queue */
+    .file-list-section {
+      display: none;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .file-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 390px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .file-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      transition: border-color 0.2s;
+    }
+
+    .file-item:hover {
+      border-color: rgba(148, 163, 184, 0.25);
+    }
+
+    .file-thumb {
+      width: 50px;
+      height: 50px;
+      border-radius: 9px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      flex-shrink: 0;
+    }
+
+    .file-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .file-name {
+      font-size: 0.86rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: #f1f5f9;
+    }
+
+    .file-meta {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.14);
+      color: #cbd5e1;
+    }
+
+    .badge.done {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+    }
+
+    .badge.processing {
+      background: rgba(59, 130, 246, 0.15);
+      color: #60a5fa;
+    }
+
+    .file-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-sm-dl {
+      background: rgba(59, 130, 246, 0.18);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+    }
+
+    .btn-sm-dl:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-sm-rm {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .btn-sm-rm:hover {
+      color: var(--danger);
+      border-color: rgba(239, 68, 68, 0.5);
+    }
+
+    /* Sidebar Controls */
+    .mode-toggle {
+      display: flex;
+      background: var(--surface-alt);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .mode-btn {
+      flex: 1;
+      padding: 8px 10px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mode-btn.active {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+    }
+
+    .control-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .control-group {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .val-pill {
+      color: #60a5fa;
+      font-size: 0.72rem;
+      background: rgba(59, 130, 246, 0.14);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    select,
+    input[type="number"] {
+      width: 100%;
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    select:focus,
+    input[type="number"]:focus {
+      border-color: var(--primary);
+    }
+
+    .inline-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .inline-row input { flex: 2; }
+    .inline-row select { flex: 1; }
+
+    .preset-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    .preset-btn {
+      flex: 1;
+      min-width: 58px;
+      padding: 5px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: #cbd5e1;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .preset-btn:hover {
+      border-color: #60a5fa;
+      color: #fff;
+      background: rgba(59, 130, 246, 0.12);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: #3b82f6;
+      cursor: pointer;
+    }
+
+    /* Action Buttons */
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 11px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.32);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.42);
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.24);
+    }
+
+    .btn-success:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.04);
+      color: #cbd5e1;
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    footer strong {
+      color: #e2e8f0;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.68);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 999;
+    }
+
+    .modal-overlay.show { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 380px;
+      background: #111827;
+      border: 1px solid rgba(96, 165, 250, 0.3);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-box h4 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .modal-box p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .modal-btn {
+      padding: 9px 26px;
+      border: none;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    @media (max-width: 860px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .summary-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="brand-icon">
+          <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+          </svg>
+        </div>
+        <div>
+          <h1>Image Compressor Pro</h1>
+          <p>Kompres banyak gambar sekaligus secara lokal &amp; instan</p>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <span class="pill-status">&#9679; 100% Offline</span>
+        <div class="dev-badge">
+          <span class="dev-dot"></span>
+          Dev by Fadli IT Ganz
+        </div>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <!-- Left Panel: Upload + Queue -->
+      <section class="card">
+        <div class="card-title">
+          <span>Area Upload &amp; Antrean</span>
+          <span id="queueCount" style="color: var(--text-muted); font-weight: 500; font-size: 0.8rem;">0 file dipilih</span>
+        </div>
+
+        <div class="dropzone" id="dropzone">
+          <div class="upload-circle">
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="1.9">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+            </svg>
+          </div>
+          <h3>Klik atau seret banyak gambar ke sini</h3>
+          <p>Semua file diproses langsung di browser tanpa di-upload ke server</p>
+          <div class="format-chips">
+            <span class="chip">JPG</span>
+            <span class="chip">JPEG</span>
+            <span class="chip">PNG</span>
+            <span class="chip">WEBP</span>
+          </div>
+          <input type="file" id="fileInput" accept="image/*" multiple />
+        </div>
+
+        <div class="progress-wrap" id="progressWrap">
+          <div class="progress-meta">
+            <span id="progressLabel">Memproses gambar...</span>
+            <span id="progressPercent">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <div class="summary-bar" id="summaryBar">
+          <div class="stat-box">
+            <div class="stat-title">Selesai</div>
+            <div class="stat-value" id="totalFilesText">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-title">Ukuran Awal</div>
+            <div class="stat-value" id="totalOrigText">-</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-title">Setelah Kompres</div>
+            <div class="stat-value primary" id="totalCompText">-</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-title">Total Hemat</div>
+            <div class="stat-value success" id="totalSavedText">-</div>
+          </div>
+        </div>
+
+        <div class="file-list-section" id="fileListSection">
+          <div class="file-list" id="fileList"></div>
+        </div>
+      </section>
+
+      <!-- Right Panel: Settings & Actions -->
+      <aside class="card">
+        <div class="card-title">
+          <span>Pengaturan Kompresi</span>
+        </div>
+
+        <div class="mode-toggle">
+          <button class="mode-btn active" id="modeTargetBtn" type="button">Target KB / MB</button>
+          <button class="mode-btn" id="modeQualityBtn" type="button">Kualitas Manual</button>
+        </div>
+
+        <div class="control-stack">
+          <div class="control-group" id="targetGroup">
+            <div class="control-label">
+              <span>Target Ukuran Maksimal</span>
+              <span class="val-pill">Otomatis</span>
+            </div>
+            <div class="inline-row">
+              <input type="number" id="targetSize" value="200" min="5" step="any" placeholder="200" />
+              <select id="targetUnit">
+                <option value="KB" selected>KB</option>
+                <option value="MB">MB</option>
+              </select>
+            </div>
+            <div class="preset-row">
+              <button class="preset-btn" type="button" data-val="100" data-unit="KB">100 KB</button>
+              <button class="preset-btn" type="button" data-val="200" data-unit="KB">200 KB</button>
+              <button class="preset-btn" type="button" data-val="500" data-unit="KB">500 KB</button>
+              <button class="preset-btn" type="button" data-val="1" data-unit="MB">1 MB</button>
+            </div>
+          </div>
+
+          <div class="control-group" id="qualityGroup" style="display: none;">
+            <div class="control-label">
+              <span>Kualitas Gambar</span>
+              <span class="val-pill" id="qualityVal">75%</span>
+            </div>
+            <input type="range" id="qualitySlider" min="5" max="100" value="75" />
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>Format Output</span>
+            </div>
+            <select id="outputFormat">
+              <option value="image/jpeg" selected>JPEG (.jpg) — Paling Stabil</option>
+              <option value="image/webp">WebP (.webp) — Lebih Ringan</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>Lebar Maksimal (Opsional)</span>
+              <span class="val-pill">px</span>
+            </div>
+            <input type="number" id="maxWidth" placeholder="Biarkan kosong = ukuran asli" min="100" step="50" />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" id="compressBtn" type="button">Kompres Semua</button>
+          <button class="btn btn-success" id="downloadAllBtn" type="button" disabled>Download Semua</button>
+          <button class="btn btn-secondary" id="resetBtn" type="button">Hapus Semua</button>
+        </div>
+      </aside>
+    </div>
+
+    <footer>
+      HTML5 Canvas Engine &bull; Built by <strong>Fadli IT Ganz</strong>
+    </footer>
+  </div>
+
+  <!-- Custom Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-box">
+      <h4 id="modalTitle">Informasi</h4>
+      <p id="modalMessage"></p>
+      <button class="modal-btn" id="modalCloseBtn" type="button">OK</button>
+    </div>
+  </div>
+
+  <script>
+/* Smart Protected by 炞汎杵FadliGanz鎥礛 */
+const dropzone = document['\x67\x65\x74\x45\x6c\x65\x6d\x65\x6e\x74\x42\x79\x49\x64']('\x64\x72\x6f\x70\x7a\x6f\x6e\x65');
+const fileInput = document['\x67\x65\x74\x45\x6c\x65\x6d\x65\x6e\x74\x42\x79\x49\x64']('\x66\x69\x6c\x65\x49\x6e\x70\x75\x74');
+const modeTargetBtn = document['\x67\x65\x74\x45\x6c\x65\x6d\x65\x6e\x74\x42\x79\x49\x64']('\x6d\x6f\x64\x65\x54\x61\x72\x67\x65\x74\x42\x74\x6e');
+const modeQualityBtn = document['\x67\x65\x74\x45\x6c\x65\x6d\x65\x6e\x74\x42\x79\x49\x64']('\x6d\x6f\x64\x65\x51\x75\x61\x6c\x69\x74\x79\x42\x74\x6e');
+const targetGroup = document['\x67\x65\x74\x45\x6c\x65\x6d\x65\x6e\x74\x42\x79\x49\x64']('\x74\x61\x72\x67\x65\x74\x47\x72\x6f\x75\x70');
+const qualityGroup = document['\x67\x65\x74\x45\x6c\x65\x6d\x65\x6e\x74\x42\x79\x49\x64']('\x71\x75\x61\x6c\x69\x74\x79\x47\x72\x6f\x75\x70');
+const targetSizeInput = document['\x67\x65\x74\x45\x6c\x65\x6d\x65\x6e\x74\x42\x79\x49\x64']('\x74\x61\x72\x67\x65\x74\x53\x69\x7a\x65');
+const targetUnitSelect = document['\x67\x65\x74\x45\x6c\x65\x6d\x65\x6e\x74\x42\x79\x49\x64']('\x74\x61\x72\x67\x65\x74\x55\x6e\x69\x74');
+const qualitySlider = document['\x67\x65\x74\x45\x6c\x65\x6d\x65\x6e\x74\x42\x79\x49\x64']('\x71\x75\x61\x6c\x69\x74\x79\x53\x6c\x69\x64\x65\x72');
+const qualityVal = document['\x67\x65\x74\x45\x6c\x65\x6d\x65\x6e\x74\x42\x79\x49\x64']('\x71\x75\x61\x6c\x69\x74\x79\x56\x61\x6c');
+const outputFormat = document['\x67\x65\x74\x45\x6c\x65\x6d\x65\x6e\x74\x42\x79\x49\x64']('\x6f\x75\x74\x70\x75\x74\x46\x6f\x72\x6d\x61\x74');
+const maxWidthInput = document['\x67\x65\x74\x45\x6c\x65\x6d\x65\x6e\x74\x42\x79\x49\x64']('\x6d\x61\x78\x57\x69\x64\x74\x68');
+const compressBtn = document['\x67\x65\x74\x45\x6c\x65\x6d\x65\x6e\x74\x42\x79\x49\x64']('\x63\x6f\x6d\x70\x72\x65\x73\x73\x42\x74\x6e');
+const downloadAllBtn = document['\x67\x65\x74\x45\x6c\x65\x6d\x65\x6e\x74\x42\x79\x49\x64']('\x64\x6f\x77\x6e\x6c\x6f\x61\x64\x41\x6c\x6c\x42\x74\x6e');
+const resetBtn = document['\x67\x65\x74\x45\x6c\x65\x6d\x65\x6e\x74\x42\x79\x49\x64']('\x72\x65\x73\x65\x74\x42\x74\x6e');
+const progressWrap = document['\x67\x65\x74\x45\x6c\x65\x6d\x65\x6e\x74\x42\x79\x49\x64']('\x70\x72\x6f\x67\x72\x65\x73\x73\x57\x72\x61\x70');
+const progressLabel = document['\x67\x65\x74\x45\x6c\x65\x6d\x65\x6e\x74\x42\x79\x49\x64']('\x70\x72\x6f\x67\x72\x65\x73\x73\x4c\x61\x62\x65\x6c');
+const progressPercent = document['\x67\x65\x74\x45\x6c\x65\x6d\x65\x6e\x74\x42\x79\x49\x64']('\x70\x72\x6f\x67\x72\x65\x73\x73\x50\x65\x72\x63\x65\x6e\x74');
+const progressFill = document['\x67\x65\x74\x45\x6c\x65\x6d\x65\x6e\x74\x42\x79\x49\x64']('\x70\x72\x6f\x67\x72\x65\x73\x73\x46\x69\x6c\x6c');
+const summaryBar = document['\x67\x65\x74\x45\x6c\x65\x6d\x65\x6e\x74\x42\x79\x49\x64']('\x73\x75\x6d\x6d\x61\x72\x79\x42\x61\x72');
+const totalFilesText = document['\x67\x65\x74\x45\x6c\x65\x6d\x65\x6e\x74\x42\x79\x49\x64']('\x74\x6f\x74\x61\x6c\x46\x69\x6c\x65\x73\x54\x65\x78\x74');
+const totalOrigText = document['\x67\x65\x74\x45\x6c\x65\x6d\x65\x6e\x74\x42\x79\x49\x64']('\x74\x6f\x74\x61\x6c\x4f\x72\x69\x67\x54\x65\x78\x74');
+const totalCompText = document['\x67\x65\x74\x45\x6c\x65\x6d\x65\x6e\x74\x42\x79\x49\x64']('\x74\x6f\x74\x61\x6c\x43\x6f\x6d\x70\x54\x65\x78\x74');
+const totalSavedText = document['\x67\x65\x74\x45\x6c\x65\x6d\x65\x6e\x74\x42\x79\x49\x64']('\x74\x6f\x74\x61\x6c\x53\x61\x76\x65\x64\x54\x65\x78\x74');
+const fileListSection = document['\x67\x65\x74\x45\x6c\x65\x6d\x65\x6e\x74\x42\x79\x49\x64']('\x66\x69\x6c\x65\x4c\x69\x73\x74\x53\x65\x63\x74\x69\x6f\x6e');
+const fileListEl = document['\x67\x65\x74\x45\x6c\x65\x6d\x65\x6e\x74\x42\x79\x49\x64']('\x66\x69\x6c\x65\x4c\x69\x73\x74');
+const queueCount = document['\x67\x65\x74\x45\x6c\x65\x6d\x65\x6e\x74\x42\x79\x49\x64']('\x71\x75\x65\x75\x65\x43\x6f\x75\x6e\x74');
+const modalOverlay = document['\x67\x65\x74\x45\x6c\x65\x6d\x65\x6e\x74\x42\x79\x49\x64']('\x6d\x6f\x64\x61\x6c\x4f\x76\x65\x72\x6c\x61\x79');
+const modalTitle = document['\x67\x65\x74\x45\x6c\x65\x6d\x65\x6e\x74\x42\x79\x49\x64']('\x6d\x6f\x64\x61\x6c\x54\x69\x74\x6c\x65');
+const modalMessage = document['\x67\x65\x74\x45\x6c\x65\x6d\x65\x6e\x74\x42\x79\x49\x64']('\x6d\x6f\x64\x61\x6c\x4d\x65\x73\x73\x61\x67\x65');
+const modalCloseBtn = document['\x67\x65\x74\x45\x6c\x65\x6d\x65\x6e\x74\x42\x79\x49\x64']('\x6d\x6f\x64\x61\x6c\x43\x6c\x6f\x73\x65\x42\x74\x6e');
+let currentMode = '\x74\x61\x72\x67\x65\x74';
+let items = [];
+let idCounter = 0x0;
+function showModal(戓霮奈fadliganz崭哤_node, 虨鄛fadliganz捎_data) {
+    modalTitle['\x74\x65\x78\x74\x43\x6f\x6e\x74\x65\x6e\x74'] = 戓霮奈fadliganz崭哤_node;
+    modalMessage['\x74\x65\x78\x74\x43\x6f\x6e\x74\x65\x6e\x74'] = 虨鄛fadliganz捎_data;
+    modalOverlay['\x63\x6c\x61\x73\x73\x4c\x69\x73\x74']['\x61\x64\x64']('\x73\x68\x6f\x77');
+}
+modalCloseBtn['\x61\x64\x64\x45\x76\x65\x6e\x74\x4c\x69\x73\x74\x65\x6e\x65\x72']('\x63\x6c\x69\x63\x6b', () => modalOverlay['\x63\x6c\x61\x73\x73\x4c\x69\x73\x74']['\x72\x65\x6d\x6f\x76\x65']('\x73\x68\x6f\x77'));
+modalOverlay['\x61\x64\x64\x45\x76\x65\x6e\x74\x4c\x69\x73\x74\x65\x6e\x65\x72']('\x63\x6c\x69\x63\x6b', 羆睚fadliganz犈_module => {
+    if (羆睚fadliganz犈_module['\x74\x61\x72\x67\x65\x74'] === modalOverlay)
+        modalOverlay['\x63\x6c\x61\x73\x73\x4c\x69\x73\x74']['\x72\x65\x6d\x6f\x76\x65']('\x73\x68\x6f\x77');
+});
+function formatBytes(翨鬦菨fadliganz斩糄_crypt) {
+    if (翨鬦菨fadliganz斩糄_crypt === 0x0)
+        return '0\x20B';
+    const 劥矬綫fadliganz鑓咝_module = 0x400;
+    const 婉梀懰fadliganz剤_shield = [
+        '\x42',
+        '\x4b\x42',
+        '\x4d\x42',
+        '\x47\x42'
+    ];
+    const 頀袿fadliganz嫷_crypt = Math['\x66\x6c\x6f\x6f\x72'](Math['\x6c\x6f\x67'](翨鬦菨fadliganz斩糄_crypt) / Math['\x6c\x6f\x67'](劥矬綫fadliganz鑓咝_module));
+    return parseFloat((翨鬦菨fadliganz斩糄_crypt / Math['\x70\x6f\x77'](劥矬綫fadliganz鑓咝_module, 頀袿fadliganz嫷_crypt))['\x74\x6f\x46\x69\x78\x65\x64'](0x2)) + '\x20' + 婉梀懰fadliganz剤_shield[頀袿fadliganz嫷_crypt];
+}
+document['\x71\x75\x65\x72\x79\x53\x65\x6c\x65\x63\x74\x6f\x72\x41\x6c\x6c']('\x2e\x70\x72\x65\x73\x65\x74\x2d\x62\x74\x6e')['\x66\x6f\x72\x45\x61\x63\x68'](酰鈅fadliganz搶_flow => {
+    酰鈅fadliganz搶_flow['\x61\x64\x64\x45\x76\x65\x6e\x74\x4c\x69\x73\x74\x65\x6e\x65\x72']('\x63\x6c\x69\x63\x6b', () => {
+        targetSizeInput['\x76\x61\x6c\x75\x65'] = 酰鈅fadliganz搶_flow['\x67\x65\x74\x41\x74\x74\x72\x69\x62\x75\x74\x65']('\x64\x61\x74\x61\x2d\x76\x61\x6c');
+        targetUnitSelect['\x76\x61\x6c\x75\x65'] = 酰鈅fadliganz搶_flow['\x67\x65\x74\x41\x74\x74\x72\x69\x62\x75\x74\x65']('\x64\x61\x74\x61\x2d\x75\x6e\x69\x74');
+    });
+});
+modeTargetBtn['\x61\x64\x64\x45\x76\x65\x6e\x74\x4c\x69\x73\x74\x65\x6e\x65\x72']('\x63\x6c\x69\x63\x6b', () => {
+    currentMode = '\x74\x61\x72\x67\x65\x74';
+    modeTargetBtn['\x63\x6c\x61\x73\x73\x4c\x69\x73\x74']['\x61\x64\x64']('\x61\x63\x74\x69\x76\x65');
+    modeQualityBtn['\x63\x6c\x61\x73\x73\x4c\x69\x73\x74']['\x72\x65\x6d\x6f\x76\x65']('\x61\x63\x74\x69\x76\x65');
+    targetGroup['\x73\x74\x79\x6c\x65']['\x64\x69\x73\x70\x6c\x61\x79'] = '\x66\x6c\x65\x78';
+    qualityGroup['\x73\x74\x79\x6c\x65']['\x64\x69\x73\x70\x6c\x61\x79'] = '\x6e\x6f\x6e\x65';
+});
+modeQualityBtn['\x61\x64\x64\x45\x76\x65\x6e\x74\x4c\x69\x73\x74\x65\x6e\x65\x72']('\x63\x6c\x69\x63\x6b', () => {
+    currentMode = '\x71\x75\x61\x6c\x69\x74\x79';
+    modeQualityBtn['\x63\x6c\x61\x73\x73\x4c\x69\x73\x74']['\x61\x64\x64']('\x61\x63\x74\x69\x76\x65');
+    modeTargetBtn['\x63\x6c\x61\x73\x73\x4c\x69\x73\x74']['\x72\x65\x6d\x6f\x76\x65']('\x61\x63\x74\x69\x76\x65');
+    targetGroup['\x73\x74\x79\x6c\x65']['\x64\x69\x73\x70\x6c\x61\x79'] = '\x6e\x6f\x6e\x65';
+    qualityGroup['\x73\x74\x79\x6c\x65']['\x64\x69\x73\x70\x6c\x61\x79'] = '\x66\x6c\x65\x78';
+});
+qualitySlider['\x61\x64\x64\x45\x76\x65\x6e\x74\x4c\x69\x73\x74\x65\x6e\x65\x72']('\x69\x6e\x70\x75\x74', () => {
+    qualityVal['\x74\x65\x78\x74\x43\x6f\x6e\x74\x65\x6e\x74'] = qualitySlider['\x76\x61\x6c\x75\x65'] + '\x25';
+});
+dropzone['\x61\x64\x64\x45\x76\x65\x6e\x74\x4c\x69\x73\x74\x65\x6e\x65\x72']('\x63\x6c\x69\x63\x6b', () => fileInput['\x63\x6c\x69\x63\x6b']());
+dropzone['\x61\x64\x64\x45\x76\x65\x6e\x74\x4c\x69\x73\x74\x65\x6e\x65\x72']('\x64\x72\x61\x67\x6f\x76\x65\x72', 粌轨瀒fadliganz轀耈_shield => {
+    粌轨瀒fadliganz轀耈_shield['\x70\x72\x65\x76\x65\x6e\x74\x44\x65\x66\x61\x75\x6c\x74']();
+    dropzone['\x63\x6c\x61\x73\x73\x4c\x69\x73\x74']['\x61\x64\x64']('\x64\x72\x61\x67\x6f\x76\x65\x72');
+});
+dropzone['\x61\x64\x64\x45\x76\x65\x6e\x74\x4c\x69\x73\x74\x65\x6e\x65\x72']('\x64\x72\x61\x67\x6c\x65\x61\x76\x65', () => dropzone['\x63\x6c\x61\x73\x73\x4c\x69\x73\x74']['\x72\x65\x6d\x6f\x76\x65']('\x64\x72\x61\x67\x6f\x76\x65\x72'));
+dropzone['\x61\x64\x64\x45\x76\x65\x6e\x74\x4c\x69\x73\x74\x65\x6e\x65\x72']('\x64\x72\x6f\x70', 徔楹嫤fadliganz鳸简_prime => {
+    徔楹嫤fadliganz鳸简_prime['\x70\x72\x65\x76\x65\x6e\x74\x44\x65\x66\x61\x75\x6c\x74']();
+    dropzone['\x63\x6c\x61\x73\x73\x4c\x69\x73\x74']['\x72\x65\x6d\x6f\x76\x65']('\x64\x72\x61\x67\x6f\x76\x65\x72');
+    if (徔楹嫤fadliganz鳸简_prime['\x64\x61\x74\x61\x54\x72\x61\x6e\x73\x66\x65\x72']['\x66\x69\x6c\x65\x73']['\x6c\x65\x6e\x67\x74\x68'] > 0x0)
+        addFiles(徔楹嫤fadliganz鳸简_prime['\x64\x61\x74\x61\x54\x72\x61\x6e\x73\x66\x65\x72']['\x66\x69\x6c\x65\x73']);
+});
+fileInput['\x61\x64\x64\x45\x76\x65\x6e\x74\x4c\x69\x73\x74\x65\x6e\x65\x72']('\x63\x68\x61\x6e\x67\x65', 弿堃fadliganz墕_module => {
+    if (弿堃fadliganz墕_module['\x74\x61\x72\x67\x65\x74']['\x66\x69\x6c\x65\x73']['\x6c\x65\x6e\x67\x74\x68'] > 0x0) {
+        addFiles(弿堃fadliganz墕_module['\x74\x61\x72\x67\x65\x74']['\x66\x69\x6c\x65\x73']);
+        fileInput['\x76\x61\x6c\x75\x65'] = '';
+    }
+});
+function addFiles(匨瓚侤fadliganz畡褵_module) {
+    let 斘洄騻fadliganz鴅諀_module = 0x0;
+    let 盇気觲fadliganz巊_logic = 0x0;
+    Array['\x66\x72\x6f\x6d'](匨瓚侤fadliganz畡褵_module)['\x66\x6f\x72\x45\x61\x63\x68'](鸉巌fadliganz榋_sec => {
+        if (!鸉巌fadliganz榋_sec['\x74\x79\x70\x65']['\x73\x74\x61\x72\x74\x73\x57\x69\x74\x68']('\x69\x6d\x61\x67\x65\x2f')) {
+            盇気觲fadliganz巊_logic++;
+            return;
+        }
+        items['\x70\x75\x73\x68']({
+            '\x69\x64': ++idCounter,
+            '\x66\x69\x6c\x65': 鸉巌fadliganz榋_sec,
+            '\x6f\x72\x69\x67\x55\x72\x6c': URL['\x63\x72\x65\x61\x74\x65\x4f\x62\x6a\x65\x63\x74\x55\x52\x4c'](鸉巌fadliganz榋_sec),
+            '\x73\x74\x61\x74\x75\x73': '\x72\x65\x61\x64\x79',
+            '\x62\x6c\x6f\x62': null,
+            '\x63\x6f\x6d\x70\x55\x72\x6c': null,
+            '\x77\x69\x64\x74\x68': 0x0,
+            '\x68\x65\x69\x67\x68\x74': 0x0
+        });
+        斘洄騻fadliganz鴅諀_module++;
+    });
+    if (盇気觲fadliganz巊_logic > 0x0 && 斘洄騻fadliganz鴅諀_module === 0x0) {
+        showModal('File\x20Tidak\x20Valid', 'Pastikan\x20file\x20yang\x20dipilih\x20berupa\x20gambar\x20(JPG,\x20PNG,\x20WebP).');
+    } else if (盇気觲fadliganz巊_logic > 0x0) {
+        showModal('Sebagian\x20File\x20Dilewati', ''['\x63\x6f\x6e\x63\x61\x74'](斘洄騻fadliganz鴅諀_module, '\x20gambar\x20ditambahkan,\x20')['\x63\x6f\x6e\x63\x61\x74'](盇気觲fadliganz巊_logic, '\x20file\x20non-gambar\x20dilewati.'));
+    }
+    renderList();
+}
+function removeItem(燽飏郗fadliganz眅佔_guard) {
+    const 梇纐fadliganz羨璴_sys = items['\x66\x69\x6e\x64\x49\x6e\x64\x65\x78'](愆衤梹fadliganz蔆詧_sec => 愆衤梹fadliganz蔆詧_sec['\x69\x64'] === 燽飏郗fadliganz眅佔_guard);
+    if (梇纐fadliganz羨璴_sys !== -0x1) {
+        const 嵲柵丰fadliganz贙_vault = items[梇纐fadliganz羨璴_sys];
+        if (嵲柵丰fadliganz贙_vault['\x6f\x72\x69\x67\x55\x72\x6c'])
+            URL['\x72\x65\x76\x6f\x6b\x65\x4f\x62\x6a\x65\x63\x74\x55\x52\x4c'](嵲柵丰fadliganz贙_vault['\x6f\x72\x69\x67\x55\x72\x6c']);
+        if (嵲柵丰fadliganz贙_vault['\x63\x6f\x6d\x70\x55\x72\x6c'])
+            URL['\x72\x65\x76\x6f\x6b\x65\x4f\x62\x6a\x65\x63\x74\x55\x52\x4c'](嵲柵丰fadliganz贙_vault['\x63\x6f\x6d\x70\x55\x72\x6c']);
+        items['\x73\x70\x6c\x69\x63\x65'](梇纐fadliganz羨璴_sys, 0x1);
+    }
+    renderList();
+}
+function renderList() {
+    fileListEl['\x69\x6e\x6e\x65\x72\x48\x54\x4d\x4c'] = '';
+    queueCount['\x74\x65\x78\x74\x43\x6f\x6e\x74\x65\x6e\x74'] = ''['\x63\x6f\x6e\x63\x61\x74'](items['\x6c\x65\x6e\x67\x74\x68'], '\x20file\x20dipilih');
+    if (items['\x6c\x65\x6e\x67\x74\x68'] === 0x0) {
+        fileListSection['\x73\x74\x79\x6c\x65']['\x64\x69\x73\x70\x6c\x61\x79'] = '\x6e\x6f\x6e\x65';
+        summaryBar['\x73\x74\x79\x6c\x65']['\x64\x69\x73\x70\x6c\x61\x79'] = '\x6e\x6f\x6e\x65';
+        progressWrap['\x73\x74\x79\x6c\x65']['\x64\x69\x73\x70\x6c\x61\x79'] = '\x6e\x6f\x6e\x65';
+        downloadAllBtn['\x64\x69\x73\x61\x62\x6c\x65\x64'] = !![];
+        return;
+    }
+    fileListSection['\x73\x74\x79\x6c\x65']['\x64\x69\x73\x70\x6c\x61\x79'] = '\x62\x6c\x6f\x63\x6b';
+    let 膛颧繬fadliganz刓_net = 0x0;
+    let 繚獴fadliganz寕_core = 0x0;
+    let 媪湮fadliganz閣去_guard = 0x0;
+    items['\x66\x6f\x72\x45\x61\x63\x68'](汷佌fadliganz蠻銐_engine => {
+        膛颧繬fadliganz刓_net += 汷佌fadliganz蠻銐_engine['\x66\x69\x6c\x65']['\x73\x69\x7a\x65'];
+        if (汷佌fadliganz蠻銐_engine['\x73\x74\x61\x74\x75\x73'] === '\x64\x6f\x6e\x65' && 汷佌fadliganz蠻銐_engine['\x62\x6c\x6f\x62']) {
+            繚獴fadliganz寕_core += 汷佌fadliganz蠻銐_engine['\x62\x6c\x6f\x62']['\x73\x69\x7a\x65'];
+            媪湮fadliganz閣去_guard++;
+        }
+        const 烆貼儨fadliganz沕蟿_engine = document['\x63\x72\x65\x61\x74\x65\x45\x6c\x65\x6d\x65\x6e\x74']('\x64\x69\x76');
+        烆貼儨fadliganz沕蟿_engine['\x63\x6c\x61\x73\x73\x4e\x61\x6d\x65'] = '\x66\x69\x6c\x65\x2d\x69\x74\x65\x6d';
+        let 憅赆乺fadliganz覧妉_prime = '<span\x20class=\x22badge\x22>Siap</span>';
+        let 帷廬fadliganz屷歖_data = ''['\x63\x6f\x6e\x63\x61\x74'](formatBytes(汷佌fadliganz蠻銐_engine['\x66\x69\x6c\x65']['\x73\x69\x7a\x65']));
+        if (汷佌fadliganz蠻銐_engine['\x73\x74\x61\x74\x75\x73'] === '\x70\x72\x6f\x63\x65\x73\x73\x69\x6e\x67') {
+            憅赆乺fadliganz覧妉_prime = '<span\x20class=\x22badge\x20processing\x22>Memproses...</span>';
+        } else if (汷佌fadliganz蠻銐_engine['\x73\x74\x61\x74\x75\x73'] === '\x64\x6f\x6e\x65' && 汷佌fadliganz蠻銐_engine['\x62\x6c\x6f\x62']) {
+            const 夲趒fadliganz鹪匸_prime = (汷佌fadliganz蠻銐_engine['\x66\x69\x6c\x65']['\x73\x69\x7a\x65'] - 汷佌fadliganz蠻銐_engine['\x62\x6c\x6f\x62']['\x73\x69\x7a\x65']) / 汷佌fadliganz蠻銐_engine['\x66\x69\x6c\x65']['\x73\x69\x7a\x65'] * 0x64;
+            const 揆珄茵fadliganz禜_net = 夲趒fadliganz鹪匸_prime > 0x0 ? '\x2d'['\x63\x6f\x6e\x63\x61\x74'](夲趒fadliganz鹪匸_prime['\x74\x6f\x46\x69\x78\x65\x64'](0x1), '\x25') : '\x2b'['\x63\x6f\x6e\x63\x61\x74'](Math['\x61\x62\x73'](夲趒fadliganz鹪匸_prime)['\x74\x6f\x46\x69\x78\x65\x64'](0x1), '\x25');
+            憅赆乺fadliganz覧妉_prime = '<span\x20class=\x22badge\x20done\x22>Selesai\x20('['\x63\x6f\x6e\x63\x61\x74'](揆珄茵fadliganz禜_net, '\x29\x3c\x2f\x73\x70\x61\x6e\x3e');
+            帷廬fadliganz屷歖_data = ''['\x63\x6f\x6e\x63\x61\x74'](formatBytes(汷佌fadliganz蠻銐_engine['\x66\x69\x6c\x65']['\x73\x69\x7a\x65']), '\x20&rarr;\x20<strong\x20style=\x22color:#f8fafc;\x22>')['\x63\x6f\x6e\x63\x61\x74'](formatBytes(汷佌fadliganz蠻銐_engine['\x62\x6c\x6f\x62']['\x73\x69\x7a\x65']), '</strong>\x20&bull;\x20')['\x63\x6f\x6e\x63\x61\x74'](汷佌fadliganz蠻銐_engine['\x77\x69\x64\x74\x68'], '\x26\x74\x69\x6d\x65\x73\x3b')['\x63\x6f\x6e\x63\x61\x74'](汷佌fadliganz蠻銐_engine['\x68\x65\x69\x67\x68\x74'], '\x70\x78');
+        } else if (汷佌fadliganz蠻銐_engine['\x73\x74\x61\x74\x75\x73'] === '\x65\x72\x72\x6f\x72') {
+            憅赆乺fadliganz覧妉_prime = '<span\x20class=\x22badge\x22>Gagal</span>';
+        }
+        烆貼儨fadliganz沕蟿_engine['\x69\x6e\x6e\x65\x72\x48\x54\x4d\x4c'] = '\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<img\x20class=\x22file-thumb\x22\x20src=\x22'['\x63\x6f\x6e\x63\x61\x74'](汷佌fadliganz蠻銐_engine['\x63\x6f\x6d\x70\x55\x72\x6c'] || 汷佌fadliganz蠻銐_engine['\x6f\x72\x69\x67\x55\x72\x6c'], '\x22\x20alt=\x22thumb\x22\x20/>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22file-info\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22file-name\x22\x20title=\x22')['\x63\x6f\x6e\x63\x61\x74'](汷佌fadliganz蠻銐_engine['\x66\x69\x6c\x65']['\x6e\x61\x6d\x65'], '\x22>')['\x63\x6f\x6e\x63\x61\x74'](汷佌fadliganz蠻銐_engine['\x66\x69\x6c\x65']['\x6e\x61\x6d\x65'], '</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22file-meta\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<span>')['\x63\x6f\x6e\x63\x61\x74'](帷廬fadliganz屷歖_data, '</span>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20')['\x63\x6f\x6e\x63\x61\x74'](憅赆乺fadliganz覧妉_prime, '\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22file-actions\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20')['\x63\x6f\x6e\x63\x61\x74'](汷佌fadliganz蠻銐_engine['\x73\x74\x61\x74\x75\x73'] === '\x64\x6f\x6e\x65' && 汷佌fadliganz蠻銐_engine['\x62\x6c\x6f\x62'] ? '<button\x20class=\x22btn-sm\x20btn-sm-dl\x22\x20data-dl=\x22'['\x63\x6f\x6e\x63\x61\x74'](汷佌fadliganz蠻銐_engine['\x69\x64'], '\x22>Download</button>') : '', '\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<button\x20class=\x22btn-sm\x20btn-sm-rm\x22\x20data-rm=\x22')['\x63\x6f\x6e\x63\x61\x74'](汷佌fadliganz蠻銐_engine['\x69\x64'], '\x22>Hapus</button>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20');
+        fileListEl['\x61\x70\x70\x65\x6e\x64\x43\x68\x69\x6c\x64'](烆貼儨fadliganz沕蟿_engine);
+    });
+    fileListEl['\x71\x75\x65\x72\x79\x53\x65\x6c\x65\x63\x74\x6f\x72\x41\x6c\x6c']('\x5b\x64\x61\x74\x61\x2d\x64\x6c\x5d')['\x66\x6f\x72\x45\x61\x63\x68'](謍魀邽fadliganz邈_shield => {
+        謍魀邽fadliganz邈_shield['\x61\x64\x64\x45\x76\x65\x6e\x74\x4c\x69\x73\x74\x65\x6e\x65\x72']('\x63\x6c\x69\x63\x6b', () => {
+            const 媭牜fadliganz崵鎛_logic = items['\x66\x69\x6e\x64'](蒲鎊昅fadliganz涯主_crypt => 蒲鎊昅fadliganz涯主_crypt['\x69\x64'] === Number(謍魀邽fadliganz邈_shield['\x67\x65\x74\x41\x74\x74\x72\x69\x62\x75\x74\x65']('\x64\x61\x74\x61\x2d\x64\x6c')));
+            if (媭牜fadliganz崵鎛_logic)
+                downloadSingle(媭牜fadliganz崵鎛_logic);
+        });
+    });
+    fileListEl['\x71\x75\x65\x72\x79\x53\x65\x6c\x65\x63\x74\x6f\x72\x41\x6c\x6c']('\x5b\x64\x61\x74\x61\x2d\x72\x6d\x5d')['\x66\x6f\x72\x45\x61\x63\x68'](儂泊泊fadliganz狆淵_guard => {
+        儂泊泊fadliganz狆淵_guard['\x61\x64\x64\x45\x76\x65\x6e\x74\x4c\x69\x73\x74\x65\x6e\x65\x72']('\x63\x6c\x69\x63\x6b', () => removeItem(Number(儂泊泊fadliganz狆淵_guard['\x67\x65\x74\x41\x74\x74\x72\x69\x62\x75\x74\x65']('\x64\x61\x74\x61\x2d\x72\x6d'))));
+    });
+    if (媪湮fadliganz閣去_guard > 0x0) {
+        summaryBar['\x73\x74\x79\x6c\x65']['\x64\x69\x73\x70\x6c\x61\x79'] = '\x67\x72\x69\x64';
+        totalFilesText['\x74\x65\x78\x74\x43\x6f\x6e\x74\x65\x6e\x74'] = ''['\x63\x6f\x6e\x63\x61\x74'](媪湮fadliganz閣去_guard, '\x20/\x20')['\x63\x6f\x6e\x63\x61\x74'](items['\x6c\x65\x6e\x67\x74\x68']);
+        totalOrigText['\x74\x65\x78\x74\x43\x6f\x6e\x74\x65\x6e\x74'] = formatBytes(膛颧繬fadliganz刓_net);
+        totalCompText['\x74\x65\x78\x74\x43\x6f\x6e\x74\x65\x6e\x74'] = formatBytes(繚獴fadliganz寕_core);
+        const 侺煗fadliganz緞錿_vault = (膛颧繬fadliganz刓_net - 繚獴fadliganz寕_core) / 膛颧繬fadliganz刓_net * 0x64;
+        totalSavedText['\x74\x65\x78\x74\x43\x6f\x6e\x74\x65\x6e\x74'] = 侺煗fadliganz緞錿_vault > 0x0 ? ''['\x63\x6f\x6e\x63\x61\x74'](侺煗fadliganz緞錿_vault['\x74\x6f\x46\x69\x78\x65\x64'](0x1), '\x25') : '\x30\x25';
+        downloadAllBtn['\x64\x69\x73\x61\x62\x6c\x65\x64'] = ![];
+    } else {
+        summaryBar['\x73\x74\x79\x6c\x65']['\x64\x69\x73\x70\x6c\x61\x79'] = '\x6e\x6f\x6e\x65';
+        downloadAllBtn['\x64\x69\x73\x61\x62\x6c\x65\x64'] = !![];
+    }
+}
+function loadImage(踖吞fadliganz髈曇_core) {
+    return new Promise((諚篐fadliganz虧_net, 埭殞觿fadliganz椝鸈_vault) => {
+        const 釹嬾袹fadliganz蝆逭_node = new Image();
+        釹嬾袹fadliganz蝆逭_node['\x6f\x6e\x6c\x6f\x61\x64'] = () => 諚篐fadliganz虧_net(釹嬾袹fadliganz蝆逭_node);
+        釹嬾袹fadliganz蝆逭_node['\x6f\x6e\x65\x72\x72\x6f\x72'] = 埭殞觿fadliganz椝鸈_vault;
+        釹嬾袹fadliganz蝆逭_node['\x73\x72\x63'] = 踖吞fadliganz髈曇_core;
+    });
+}
+function canvasToBlob(葳椃璇fadliganz圎憝_core, 农淘fadliganz斩_shield, 衏闳擭fadliganz澭_engine) {
+    return new Promise(蹃练夥fadliganz徦_flow => 葳椃璇fadliganz圎憝_core['\x74\x6f\x42\x6c\x6f\x62'](蹃练夥fadliganz徦_flow, 农淘fadliganz斩_shield, 衏闳擭fadliganz澭_engine));
+}
+async function compressByTarget(滱甸fadliganz閊_prime, 獓娓fadliganz澊熤_runtime, 欬觯纺fadliganz锁_sec, 蠹巬僵fadliganz墏叞_module) {
+    let 溮煵飲fadliganz髪姥_core = 滱甸fadliganz閊_prime['\x6e\x61\x74\x75\x72\x61\x6c\x57\x69\x64\x74\x68'];
+    let 壝轅樺fadliganz縸_engine = 滱甸fadliganz閊_prime['\x6e\x61\x74\x75\x72\x61\x6c\x48\x65\x69\x67\x68\x74'];
+    if (欬觯纺fadliganz锁_sec && 溮煵飲fadliganz髪姥_core > 欬觯纺fadliganz锁_sec) {
+        const 夲趒Fadliganz鹪匸_prime = 欬觯纺fadliganz锁_sec / 溮煵飲fadliganz髪姥_core;
+        溮煵飲fadliganz髪姥_core = Math['\x72\x6f\x75\x6e\x64'](溮煵飲fadliganz髪姥_core * 夲趒Fadliganz鹪匸_prime);
+        壝轅樺fadliganz縸_engine = Math['\x72\x6f\x75\x6e\x64'](壝轅樺fadliganz縸_engine * 夲趒Fadliganz鹪匸_prime);
+    }
+    const 徍阝鰉fadliganz爪矵_engine = document['\x63\x72\x65\x61\x74\x65\x45\x6c\x65\x6d\x65\x6e\x74']('\x63\x61\x6e\x76\x61\x73');
+    const 睚敝闌fadliganz雍_engine = 徍阝鰉fadliganz爪矵_engine['\x67\x65\x74\x43\x6f\x6e\x74\x65\x78\x74']('\x32\x64');
+    let 尨臿龞fadliganz俠_net = null;
+    let 侺煗Fadliganz緞錿_vault = 溮煵飲fadliganz髪姥_core;
+    let 蠹巬僵Fadliganz墏叞_module = 壝轅樺fadliganz縸_engine;
+    for (let 滱甸Fadliganz閊_prime = 0x0; 滱甸Fadliganz閊_prime < 0x5; 滱甸Fadliganz閊_prime++) {
+        徍阝鰉fadliganz爪矵_engine['\x77\x69\x64\x74\x68'] = 侺煗Fadliganz緞錿_vault;
+        徍阝鰉fadliganz爪矵_engine['\x68\x65\x69\x67\x68\x74'] = 蠹巬僵Fadliganz墏叞_module;
+        睚敝闌fadliganz雍_engine['\x63\x6c\x65\x61\x72\x52\x65\x63\x74'](0x0, 0x0, 侺煗Fadliganz緞錿_vault, 蠹巬僵Fadliganz墏叞_module);
+        睚敝闌fadliganz雍_engine['\x66\x69\x6c\x6c\x53\x74\x79\x6c\x65'] = '\x23\x66\x66\x66\x66\x66\x66';
+        睚敝闌fadliganz雍_engine['\x66\x69\x6c\x6c\x52\x65\x63\x74'](0x0, 0x0, 侺煗Fadliganz緞錿_vault, 蠹巬僵Fadliganz墏叞_module);
+        睚敝闌fadliganz雍_engine['\x64\x72\x61\x77\x49\x6d\x61\x67\x65'](滱甸fadliganz閊_prime, 0x0, 0x0, 侺煗Fadliganz緞錿_vault, 蠹巬僵Fadliganz墏叞_module);
+        const 葳椃璇Fadliganz圎憝_core = await canvasToBlob(徍阝鰉fadliganz爪矵_engine, 獓娓fadliganz澊熤_runtime, 0.95);
+        if (葳椃璇Fadliganz圎憝_core && 葳椃璇Fadliganz圎憝_core['\x73\x69\x7a\x65'] <= 蠹巬僵fadliganz墏叞_module) {
+            return {
+                '\x62\x6c\x6f\x62': 葳椃璇Fadliganz圎憝_core,
+                '\x77\x69\x64\x74\x68': 侺煗Fadliganz緞錿_vault,
+                '\x68\x65\x69\x67\x68\x74': 蠹巬僵Fadliganz墏叞_module
+            };
+        }
+        let 繚獴Fadliganz寕_core = 0.05;
+        let 儂泊泊Fadliganz狆淵_guard = 0.95;
+        let 媪湮Fadliganz閣去_guard = null;
+        for (let 匨瓚侤Fadliganz畡褵_module = 0x0; 匨瓚侤Fadliganz畡褵_module < 0x8; 匨瓚侤Fadliganz畡褵_module++) {
+            const 酰鈅Fadliganz搶_flow = (繚獴Fadliganz寕_core + 儂泊泊Fadliganz狆淵_guard) / 0x2;
+            const 盇気觲Fadliganz巊_logic = await canvasToBlob(徍阝鰉fadliganz爪矵_engine, 獓娓fadliganz澊熤_runtime, 酰鈅Fadliganz搶_flow);
+            if (!盇気觲Fadliganz巊_logic)
+                break;
+            if (盇気觲Fadliganz巊_logic['\x73\x69\x7a\x65'] <= 蠹巬僵fadliganz墏叞_module) {
+                媪湮Fadliganz閣去_guard = 盇気觲Fadliganz巊_logic;
+                繚獴Fadliganz寕_core = 酰鈅Fadliganz搶_flow;
+            } else {
+                儂泊泊Fadliganz狆淵_guard = 酰鈅Fadliganz搶_flow;
+            }
+        }
+        if (媪湮Fadliganz閣去_guard)
+            return {
+                '\x62\x6c\x6f\x62': 媪湮Fadliganz閣去_guard,
+                '\x77\x69\x64\x74\x68': 侺煗Fadliganz緞錿_vault,
+                '\x68\x65\x69\x67\x68\x74': 蠹巬僵Fadliganz墏叞_module
+            };
+        尨臿龞fadliganz俠_net = await canvasToBlob(徍阝鰉fadliganz爪矵_engine, 獓娓fadliganz澊熤_runtime, 0.05);
+        侺煗Fadliganz緞錿_vault = Math['\x6d\x61\x78'](0x78, Math['\x72\x6f\x75\x6e\x64'](侺煗Fadliganz緞錿_vault * 0.78));
+        蠹巬僵Fadliganz墏叞_module = Math['\x6d\x61\x78'](0x78, Math['\x72\x6f\x75\x6e\x64'](蠹巬僵Fadliganz墏叞_module * 0.78));
+    }
+    return {
+        '\x62\x6c\x6f\x62': 尨臿龞fadliganz俠_net,
+        '\x77\x69\x64\x74\x68': 侺煗Fadliganz緞錿_vault,
+        '\x68\x65\x69\x67\x68\x74': 蠹巬僵Fadliganz墏叞_module
+    };
+}
+async function compressByQuality(尨臿龞Fadliganz俠_net, 虨鄛Fadliganz捎_data, 羆睚Fadliganz犈_module, 蒲鎊昅Fadliganz涯主_crypt) {
+    let 壝轅樺Fadliganz縸_engine = 尨臿龞Fadliganz俠_net['\x6e\x61\x74\x75\x72\x61\x6c\x57\x69\x64\x74\x68'];
+    let 憅赆乺Fadliganz覧妉_prime = 尨臿龞Fadliganz俠_net['\x6e\x61\x74\x75\x72\x61\x6c\x48\x65\x69\x67\x68\x74'];
+    if (羆睚Fadliganz犈_module && 壝轅樺Fadliganz縸_engine > 羆睚Fadliganz犈_module) {
+        const 劥矬綫Fadliganz鑓咝_module = 羆睚Fadliganz犈_module / 壝轅樺Fadliganz縸_engine;
+        壝轅樺Fadliganz縸_engine = Math['\x72\x6f\x75\x6e\x64'](壝轅樺Fadliganz縸_engine * 劥矬綫Fadliganz鑓咝_module);
+        憅赆乺Fadliganz覧妉_prime = Math['\x72\x6f\x75\x6e\x64'](憅赆乺Fadliganz覧妉_prime * 劥矬綫Fadliganz鑓咝_module);
+    }
+    const 揆珄茵Fadliganz禜_net = document['\x63\x72\x65\x61\x74\x65\x45\x6c\x65\x6d\x65\x6e\x74']('\x63\x61\x6e\x76\x61\x73');
+    揆珄茵Fadliganz禜_net['\x77\x69\x64\x74\x68'] = 壝轅樺Fadliganz縸_engine;
+    揆珄茵Fadliganz禜_net['\x68\x65\x69\x67\x68\x74'] = 憅赆乺Fadliganz覧妉_prime;
+    const 頀袿Fadliganz嫷_crypt = 揆珄茵Fadliganz禜_net['\x67\x65\x74\x43\x6f\x6e\x74\x65\x78\x74']('\x32\x64');
+    頀袿Fadliganz嫷_crypt['\x66\x69\x6c\x6c\x53\x74\x79\x6c\x65'] = '\x23\x66\x66\x66\x66\x66\x66';
+    頀袿Fadliganz嫷_crypt['\x66\x69\x6c\x6c\x52\x65\x63\x74'](0x0, 0x0, 壝轅樺Fadliganz縸_engine, 憅赆乺Fadliganz覧妉_prime);
+    頀袿Fadliganz嫷_crypt['\x64\x72\x61\x77\x49\x6d\x61\x67\x65'](尨臿龞Fadliganz俠_net, 0x0, 0x0, 壝轅樺Fadliganz縸_engine, 憅赆乺Fadliganz覧妉_prime);
+    const 睚敝闌Fadliganz雍_engine = await canvasToBlob(揆珄茵Fadliganz禜_net, 虨鄛Fadliganz捎_data, 蒲鎊昅Fadliganz涯主_crypt);
+    return {
+        '\x62\x6c\x6f\x62': 睚敝闌Fadliganz雍_engine,
+        '\x77\x69\x64\x74\x68': 壝轅樺Fadliganz縸_engine,
+        '\x68\x65\x69\x67\x68\x74': 憅赆乺Fadliganz覧妉_prime
+    };
+}
+compressBtn['\x61\x64\x64\x45\x76\x65\x6e\x74\x4c\x69\x73\x74\x65\x6e\x65\x72']('\x63\x6c\x69\x63\x6b', async () => {
+    if (items['\x6c\x65\x6e\x67\x74\x68'] === 0x0) {
+        showModal('Belum\x20Ada\x20Gambar', 'Pilih\x20atau\x20seret\x20minimal\x20satu\x20gambar\x20terlebih\x20dahulu.');
+        return;
+    }
+    const 农淘Fadliganz斩_shield = outputFormat['\x76\x61\x6c\x75\x65'];
+    const 愆衤梹Fadliganz蔆詧_sec = maxWidthInput['\x76\x61\x6c\x75\x65'] ? parseInt(maxWidthInput['\x76\x61\x6c\x75\x65'], 0xa) : null;
+    let 溮煵飲Fadliganz髪姥_core = 0x0;
+    if (currentMode === '\x74\x61\x72\x67\x65\x74') {
+        const 膛颧繬Fadliganz刓_net = parseFloat(targetSizeInput['\x76\x61\x6c\x75\x65']);
+        if (!膛颧繬Fadliganz刓_net || 膛颧繬Fadliganz刓_net <= 0x0) {
+            showModal('Target\x20Tidak\x20Valid', 'Masukkan\x20angka\x20target\x20ukuran\x20KB\x20atau\x20MB\x20yang\x20valid.');
+            return;
+        }
+        溮煵飲Fadliganz髪姥_core = targetUnitSelect['\x76\x61\x6c\x75\x65'] === '\x4d\x42' ? 膛颧繬Fadliganz刓_net * 0x400 * 0x400 : 膛颧繬Fadliganz刓_net * 0x400;
+    }
+    const 婉梀懰Fadliganz剤_shield = parseInt(qualitySlider['\x76\x61\x6c\x75\x65'], 0xa) / 0x64;
+    compressBtn['\x64\x69\x73\x61\x62\x6c\x65\x64'] = !![];
+    compressBtn['\x74\x65\x78\x74\x43\x6f\x6e\x74\x65\x6e\x74'] = '\x4d\x65\x6d\x70\x72\x6f\x73\x65\x73\x2e\x2e\x2e';
+    progressWrap['\x73\x74\x79\x6c\x65']['\x64\x69\x73\x70\x6c\x61\x79'] = '\x62\x6c\x6f\x63\x6b';
+    for (let 粌轨瀒Fadliganz轀耈_shield = 0x0; 粌轨瀒Fadliganz轀耈_shield < items['\x6c\x65\x6e\x67\x74\x68']; 粌轨瀒Fadliganz轀耈_shield++) {
+        const 蹃练夥Fadliganz徦_flow = items[粌轨瀒Fadliganz轀耈_shield];
+        蹃练夥Fadliganz徦_flow['\x73\x74\x61\x74\x75\x73'] = '\x70\x72\x6f\x63\x65\x73\x73\x69\x6e\x67';
+        const 翨鬦菨Fadliganz斩糄_crypt = Math['\x72\x6f\x75\x6e\x64'](粌轨瀒Fadliganz轀耈_shield / items['\x6c\x65\x6e\x67\x74\x68'] * 0x64);
+        progressFill['\x73\x74\x79\x6c\x65']['\x77\x69\x64\x74\x68'] = ''['\x63\x6f\x6e\x63\x61\x74'](翨鬦菨Fadliganz斩糄_crypt, '\x25');
+        progressPercent['\x74\x65\x78\x74\x43\x6f\x6e\x74\x65\x6e\x74'] = ''['\x63\x6f\x6e\x63\x61\x74'](翨鬦菨Fadliganz斩糄_crypt, '\x25');
+        progressLabel['\x74\x65\x78\x74\x43\x6f\x6e\x74\x65\x6e\x74'] = 'Memproses\x20('['\x63\x6f\x6e\x63\x61\x74'](粌轨瀒Fadliganz轀耈_shield + 0x1, '\x2f')['\x63\x6f\x6e\x63\x61\x74'](items['\x6c\x65\x6e\x67\x74\x68'], '):\x20')['\x63\x6f\x6e\x63\x61\x74'](蹃练夥Fadliganz徦_flow['\x66\x69\x6c\x65']['\x6e\x61\x6d\x65']);
+        renderList();
+        try {
+            const 斘洄騻Fadliganz鴅諀_module = await loadImage(蹃练夥Fadliganz徦_flow['\x6f\x72\x69\x67\x55\x72\x6c']);
+            const 徍阝鰉Fadliganz爪矵_engine = currentMode === '\x74\x61\x72\x67\x65\x74' ? await compressByTarget(斘洄騻Fadliganz鴅諀_module, 农淘Fadliganz斩_shield, 愆衤梹Fadliganz蔆詧_sec, 溮煵飲Fadliganz髪姥_core) : await compressByQuality(斘洄騻Fadliganz鴅諀_module, 农淘Fadliganz斩_shield, 愆衤梹Fadliganz蔆詧_sec, 婉梀懰Fadliganz剤_shield);
+            if (蹃练夥Fadliganz徦_flow['\x63\x6f\x6d\x70\x55\x72\x6c'])
+                URL['\x72\x65\x76\x6f\x6b\x65\x4f\x62\x6a\x65\x63\x74\x55\x52\x4c'](蹃练夥Fadliganz徦_flow['\x63\x6f\x6d\x70\x55\x72\x6c']);
+            蹃练夥Fadliganz徦_flow['\x62\x6c\x6f\x62'] = 徍阝鰉Fadliganz爪矵_engine['\x62\x6c\x6f\x62'];
+            蹃练夥Fadliganz徦_flow['\x63\x6f\x6d\x70\x55\x72\x6c'] = URL['\x63\x72\x65\x61\x74\x65\x4f\x62\x6a\x65\x63\x74\x55\x52\x4c'](徍阝鰉Fadliganz爪矵_engine['\x62\x6c\x6f\x62']);
+            蹃练夥Fadliganz徦_flow['\x77\x69\x64\x74\x68'] = 徍阝鰉Fadliganz爪矵_engine['\x77\x69\x64\x74\x68'];
+            蹃练夥Fadliganz徦_flow['\x68\x65\x69\x67\x68\x74'] = 徍阝鰉Fadliganz爪矵_engine['\x68\x65\x69\x67\x68\x74'];
+            蹃练夥Fadliganz徦_flow['\x73\x74\x61\x74\x75\x73'] = '\x64\x6f\x6e\x65';
+        } catch (烆貼儨Fadliganz沕蟿_engine) {
+            蹃练夥Fadliganz徦_flow['\x73\x74\x61\x74\x75\x73'] = '\x65\x72\x72\x6f\x72';
+        }
+        renderList();
+    }
+    progressFill['\x73\x74\x79\x6c\x65']['\x77\x69\x64\x74\x68'] = '\x31\x30\x30\x25';
+    progressPercent['\x74\x65\x78\x74\x43\x6f\x6e\x74\x65\x6e\x74'] = '\x31\x30\x30\x25';
+    progressLabel['\x74\x65\x78\x74\x43\x6f\x6e\x74\x65\x6e\x74'] = 'Semua\x20gambar\x20selesai\x20dikompres!';
+    compressBtn['\x64\x69\x73\x61\x62\x6c\x65\x64'] = ![];
+    compressBtn['\x74\x65\x78\x74\x43\x6f\x6e\x74\x65\x6e\x74'] = 'Kompres\x20Semua';
+});
+function downloadSingle(弿堃Fadliganz墕_module) {
+    if (!弿堃Fadliganz墕_module['\x62\x6c\x6f\x62'] || !弿堃Fadliganz墕_module['\x63\x6f\x6d\x70\x55\x72\x6c'])
+        return;
+    const 汷佌Fadliganz蠻銐_engine = outputFormat['\x76\x61\x6c\x75\x65'] === '\x69\x6d\x61\x67\x65\x2f\x77\x65\x62\x70' ? '\x77\x65\x62\x70' : '\x6a\x70\x67';
+    const 謍魀邽Fadliganz邈_shield = 弿堃Fadliganz墕_module['\x66\x69\x6c\x65']['\x6e\x61\x6d\x65']['\x72\x65\x70\x6c\x61\x63\x65'](/\.[^/.]+$/, '');
+    const 釹嬾袹Fadliganz蝆逭_node = document['\x63\x72\x65\x61\x74\x65\x45\x6c\x65\x6d\x65\x6e\x74']('\x61');
+    釹嬾袹Fadliganz蝆逭_node['\x68\x72\x65\x66'] = 弿堃Fadliganz墕_module['\x63\x6f\x6d\x70\x55\x72\x6c'];
+    釹嬾袹Fadliganz蝆逭_node['\x64\x6f\x77\x6e\x6c\x6f\x61\x64'] = ''['\x63\x6f\x6e\x63\x61\x74'](謍魀邽Fadliganz邈_shield, '\x2d\x63\x6f\x6d\x70\x72\x65\x73\x73\x65\x64\x2e')['\x63\x6f\x6e\x63\x61\x74'](汷佌Fadliganz蠻銐_engine);
+    document['\x62\x6f\x64\x79']['\x61\x70\x70\x65\x6e\x64\x43\x68\x69\x6c\x64'](釹嬾袹Fadliganz蝆逭_node);
+    釹嬾袹Fadliganz蝆逭_node['\x63\x6c\x69\x63\x6b']();
+    釹嬾袹Fadliganz蝆逭_node['\x72\x65\x6d\x6f\x76\x65']();
+}
+downloadAllBtn['\x61\x64\x64\x45\x76\x65\x6e\x74\x4c\x69\x73\x74\x65\x6e\x65\x72']('\x63\x6c\x69\x63\x6b', () => {
+    const 踖吞Fadliganz髈曇_core = items['\x66\x69\x6c\x74\x65\x72'](埭殞觿Fadliganz椝鸈_vault => 埭殞觿Fadliganz椝鸈_vault['\x73\x74\x61\x74\x75\x73'] === '\x64\x6f\x6e\x65' && 埭殞觿Fadliganz椝鸈_vault['\x62\x6c\x6f\x62']);
+    if (踖吞Fadliganz髈曇_core['\x6c\x65\x6e\x67\x74\x68'] === 0x0)
+        return;
+    踖吞Fadliganz髈曇_core['\x66\x6f\x72\x45\x61\x63\x68']((鸉巌Fadliganz榋_sec, 獓娓Fadliganz澊熤_runtime) => {
+        setTimeout(() => downloadSingle(鸉巌Fadliganz榋_sec), 獓娓Fadliganz澊熤_runtime * 0xfa);
+    });
+});
+resetBtn['\x61\x64\x64\x45\x76\x65\x6e\x74\x4c\x69\x73\x74\x65\x6e\x65\x72']('\x63\x6c\x69\x63\x6b', () => {
+    items['\x66\x6f\x72\x45\x61\x63\x68'](帷廬Fadliganz屷歖_data => {
+        if (帷廬Fadliganz屷歖_data['\x6f\x72\x69\x67\x55\x72\x6c'])
+            URL['\x72\x65\x76\x6f\x6b\x65\x4f\x62\x6a\x65\x63\x74\x55\x52\x4c'](帷廬Fadliganz屷歖_data['\x6f\x72\x69\x67\x55\x72\x6c']);
+        if (帷廬Fadliganz屷歖_data['\x63\x6f\x6d\x70\x55\x72\x6c'])
+            URL['\x72\x65\x76\x6f\x6b\x65\x4f\x62\x6a\x65\x63\x74\x55\x52\x4c'](帷廬Fadliganz屷歖_data['\x63\x6f\x6d\x70\x55\x72\x6c']);
+    });
+    items = [];
+    fileInput['\x76\x61\x6c\x75\x65'] = '';
+    renderList();
+});
+</script>
+</body>
+</html>
